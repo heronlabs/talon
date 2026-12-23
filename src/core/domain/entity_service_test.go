@@ -442,11 +442,23 @@ func TestService(t *testing.T) {
 				{"Id":"c3","State":"exited","Labels":{"com.docker.swarm.service.name":"shop_api"}}
 			]`),
 			Stats: map[string]docker.ContainerStats{
-				"a1": decode[docker.ContainerStats](t, `{"memory_stats":{"usage":104857600}}`),
-				"b2": decode[docker.ContainerStats](t, `{"memory_stats":{"usage":52428800}}`),
+				"a1": decode[docker.ContainerStats](t, `{
+					"memory_stats":{"usage":104857600},
+					"cpu_stats":{"cpu_usage":{"total_usage":1250000000},"system_cpu_usage":8000000000,"online_cpus":4},
+					"precpu_stats":{"cpu_usage":{"total_usage":1000000000},"system_cpu_usage":7000000000},
+					"networks":{"eth0":{"rx_bytes":1500000,"tx_bytes":250000}},
+					"blkio_stats":{"io_service_bytes_recursive":[{"op":"Read","value":3000000},{"op":"Write","value":1000000}]}
+				}`),
+				"b2": decode[docker.ContainerStats](t, `{
+					"memory_stats":{"usage":52428800},
+					"cpu_stats":{"cpu_usage":{"total_usage":1125000000},"system_cpu_usage":8000000000,"online_cpus":4},
+					"precpu_stats":{"cpu_usage":{"total_usage":1000000000},"system_cpu_usage":7000000000},
+					"networks":{"eth0":{"rx_bytes":500000,"tx_bytes":250000}},
+					"blkio_stats":{"io_service_bytes_recursive":[{"op":"Read","value":1000000},{"op":"Write","value":500000}]}
+				}`),
 			},
 		}
-		want := Service{Name: "api", State: "running", ReplicasDesired: 1, MemoryUsedMiB: 150}
+		want := Service{Name: "api", State: "running", ReplicasDesired: 1, MemoryUsedMiB: 150, CPUPercent: 150, NetRxMB: 2, NetTxMB: 0.5, BlockReadMB: 4, BlockWriteMB: 1.5}
 
 		service := NewService("api", swarmService, snapshot, 0, nil, measuredAt)
 
