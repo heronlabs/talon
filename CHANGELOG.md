@@ -1,3 +1,9 @@
+## v0.14.0 (2026-12-28)
+
+### Features
+
+* feat: support Easypanel 2.38.1 to 2.42.0 (#38) (4f204f0fe637c22cf4fafc6b6c68ee6992dbc5f7)
+
 ## v0.13.1 (2026-10-24)
 
 ### Miscellaneous Chores
