@@ -1,3 +1,9 @@
+## v0.14.1 (2026-12-28)
+
+### Miscellaneous Chores
+
+* other(deps): bump github.com/go-gremlins/gremlins from 0.9.2 to 0.10.2 (#41) (fd347430fdd46e2602ab3bc31f057609a21b9e8b)
+
 ## v0.14.0 (2026-12-28)
 
 ### Features
